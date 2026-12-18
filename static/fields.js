@@ -3,7 +3,7 @@ const number=(key,label)=>({key,label,type:'number'})
 const lines=(key,label)=>({key,label,type:'lines'})
 const structured=(key,label)=>({key,label,type:'rows'})
 export const fields={
- documents:[text('service','Service or application name',200),structured('requirements','Checklist items (JSON)'),lines('files','File names (one per line)')]
+ documents:[text('service','Service or application name',200),structured('requirements','Checklist items (JSON)'),structured('files','File names or metadata (JSON)')]
 }
 export function decode(spec,value){
  if(spec.type==='number'){if(!value.trim())throw Error(spec.label+' is required.');return Number(value)}

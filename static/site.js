@@ -28,7 +28,7 @@ function resultCard(report){
  Object.entries(report.metrics).forEach(([k,v])=>metrics.append(elem('span',k+' · '+v)));output.append(metrics)
  for(const f of report.findings){
   const row=elem('div',undefined,'row');row.append(elem('strong',f.title),elem('small',f.status))
-  const n=elem('div',undefined,'finding');n.append(row,elem('p',f.detail));output.append(n)
+  const n=elem('div',undefined,'finding');n.append(row,elem('p',f.detail));if(f.action)n.append(elem('p',f.action,'note'));output.append(n)
  }
  if(report.revision!==undefined)output.append(elem('h3','Suggested revision'),elem('p',report.revision,'explanation'))
  if(report.related?.length)output.append(elem('h3','Related supplied sources'),elem('p',report.related.map(x=>x.title+' ('+x.hits+' terms)').join(' · ')))
@@ -56,7 +56,7 @@ function provider(title,notice,label,action){
 }
 if(id==='documents'){
  connector.append(link('Official eGov service for IP registration','https://egov.kz/ru/services/presale/business_registration_reg_ip'))
- const file=files('Select files to read their names only','',async selected=>{controls.get('files').value=Array.from(selected).slice(0,100).map(f=>f.name).join('\n');message('File names loaded. Contents were not read.')})
+ const file=files('Select files to read names and sizes only','',async selected=>{controls.get('files').value=JSON.stringify(Array.from(selected).slice(0,100).map(f=>({name:f.name,sizeBytes:f.size})),null,2);message('Names and sizes loaded. Contents were not read.')})
  file.input.multiple=true;connector.append(file.node)
 }
 try{const response=await fetch('./example.json');if(!response.ok)throw Error('Sample not available.');example=await response.json();apply(example)}catch(e){message(e.message,true)}

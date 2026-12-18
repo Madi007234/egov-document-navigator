@@ -18,8 +18,9 @@
     {
       "title": "Proof of payment",
       "detail": "payment.pdf",
-      "status": "missing"
+      "status": "missing",
+      "action": "Add the expected file."
     }
   ],
-  "note": "Matches file names only, not file contents. Verify the current requirements with the official service before submitting."
+  "note": "Checks names and optional extension/size rules, never file contents. Verify the current requirements with the official service before submitting."
 }
