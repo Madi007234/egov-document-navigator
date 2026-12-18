@@ -1,0 +1,21 @@
+{
+  "service": "Sample application pack",
+  "requirements": [
+    {
+      "name": "Application form",
+      "filename": "application.pdf"
+    },
+    {
+      "name": "Supporting statement",
+      "filename": "statement.pdf"
+    },
+    {
+      "name": "Proof of payment",
+      "filename": "payment.pdf"
+    }
+  ],
+  "files": [
+    "application.pdf",
+    "statement.pdf"
+  ]
+}

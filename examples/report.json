@@ -1,0 +1,25 @@
+{
+  "headline": "Sample application pack",
+  "metrics": {
+    "Required": 3,
+    "Matched": 2
+  },
+  "findings": [
+    {
+      "title": "Application form",
+      "detail": "application.pdf",
+      "status": "ready"
+    },
+    {
+      "title": "Supporting statement",
+      "detail": "statement.pdf",
+      "status": "ready"
+    },
+    {
+      "title": "Proof of payment",
+      "detail": "payment.pdf",
+      "status": "missing"
+    }
+  ],
+  "note": "Matches file names only, not file contents. Verify the current requirements with the official service before submitting."
+}
