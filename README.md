@@ -22,7 +22,7 @@ npm start
 
 Open **http://127.0.0.1:3089**, choose **Load sample**, and select **Run workflow**. On Windows, you can also double-click `START-WINDOWS.cmd`. No `npm install` is required.
 
-Enter the service name; add checklist entries and select files whose **names and sizes only** will be read.
+Enter the service name, add checklist entries and select files whose **names and sizes only** will be read.
 
 ```bash
 npm run cli -- examples/input.json
@@ -34,11 +34,11 @@ The bundled example checks an application pack against three checklist entries. 
 
 ## Optional local AI explanation
 
-The base report is deterministic and does not use a model. For a separate explanation, run Ollama locally, set `ATLAS_OLLAMA_MODEL` to a model you already installed, and restart the app. Then select **Explain with local Ollama** after running a report. The explanation is separate from the findings; verify suggestions before relying on them.
+The base report is deterministic and does not use a model. For a separate explanation, run Ollama locally, set `ATLAS_OLLAMA_MODEL` to a model you already installed, and restart the app. Then select **Explain with local Ollama** after running a report. The explanation is separate from the findings, so verify suggestions before relying on them.
 
 ## Boundaries and data
 
-File names are matched case-insensitively; optional extension and size rules are checked against local metadata. File contents are not reviewed. The eGov link opens the official portal; this app does not retrieve requirements, give legal advice, or file forms. The Node server listens only on loopback. Reports are not automatically uploaded; labeled optional connectors are the exception and use only the inputs noted in the interface.
+File names are matched case-insensitively, and optional extension and size rules are checked against local metadata. File contents are not reviewed. The eGov link opens the official portal, and this app does not retrieve requirements, give legal advice, or file forms. The Node server listens only on loopback. Reports are not automatically uploaded. Labeled optional connectors use only the inputs noted in the interface.
 
 ## Tests
 
@@ -47,7 +47,7 @@ npm test
 npm run test:coverage
 ```
 
-Tests cover the bundled report, invalid input, the CLI, browser assets, and the local API. Integration tests for optional providers use mocked responses; no credentials or outbound provider action are required. GitHub Actions runs on Windows and Linux with Node.js 22 and 24.
+Tests cover the bundled report, invalid input, the CLI, browser assets, and the local API. Integration tests for optional providers use mocked responses, so no credentials or outbound provider action are required. GitHub Actions runs on Windows and Linux with Node.js 22 and 24.
 
 | Path | Purpose |
 |:--|:--|
@@ -70,4 +70,11 @@ Add optional "extensions": ["pdf"] and "maxBytes": 5000000 to a checklist item. 
 3. Open [http://127.0.0.1:3089](http://127.0.0.1:3089). Click **Load sample → Run workflow → Export JSON**.
 4. To run from the terminal: `npm run cli -- examples/input.json`. To run checks: `npm test`.
 
-Если порт занят: в PowerShell выполни `$env:PORT = "3100"; npm start`, затем открой `http://127.0.0.1:3100`. Если PowerShell блокирует npm.ps1, используй `npm.cmd start` или `node src/server.js`. Если команда Node не найдена, открой новый PowerShell после установки. Внешний доступ к localhost не нужен.
+Если порт занят, выполни в PowerShell:
+
+```powershell
+$env:PORT = "3100"
+npm start
+```
+
+Затем открой `http://127.0.0.1:3100`. Если PowerShell блокирует npm.ps1, используй `npm.cmd start` или `node src/server.js`. Если команда Node не найдена, открой новый PowerShell после установки. Внешний доступ к localhost не нужен.
